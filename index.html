@@ -1110,7 +1110,7 @@
             <div class="container">
                 <h2 class="section-heading">Pagamento via Pix</h2>
                 <p class="section-sub">
-                    Use o Pix Copia e Cola, a chave CPF ou o QR Code abaixo para fazer o pagamento para o Everton e envie o comprovante no grupo.
+                    Use o Pix Copia e Cola, a chave celular ou o QR Code abaixo para fazer o pagamento para o Denis e envie o comprovante no grupo.
                 </p>
 
                 <div class="pix-layout">
@@ -1118,17 +1118,17 @@
                         <div class="pix-metrics">
                             <div>
                                 <span class="metric-label">Recebedor</span>
-                                <span id="pix-receiver-display" class="pix-name">Everton · CPF 226.933.558-93</span>
+                                <span id="pix-receiver-display" class="pix-name">Denis · Celular 18996141957</span>
                             </div>
                         </div>
 
                         <div class="segmented-control" role="group" aria-label="Formato do Pix">
                             <button type="button" id="pix-mode-brcode" aria-pressed="true">Pix Copia e Cola</button>
-                            <button type="button" id="pix-mode-key" aria-pressed="false">Chave CPF</button>
+                            <button type="button" id="pix-mode-key" aria-pressed="false">Chave Celular</button>
                         </div>
 
                         <div id="pix-code-readout" class="pix-key-box" aria-live="polite">
-                            226.933.558-93
+                            18996141957
                         </div>
 
                         <div style="margin-top: 1.15rem;">
@@ -1144,7 +1144,7 @@
                     <div class="qr-stage">
                         <div id="qr-container" class="qr-box" aria-label="QR Code Pix"></div>
                         <p id="qr-caption" class="qr-caption">
-                            Escaneie no app do banco · Pix para Everton
+                            Escaneie no app do banco · Pix para Denis
                         </p>
                     </div>
                 </div>
@@ -1179,8 +1179,8 @@
         /* CONFIG_START */
         const CONFIG = {
             whatsappGrupoUrl: "https://chat.whatsapp.com/JDMWQYd1UN47wlcCAjgzF3?s=cl&p=a&iam=2",
-            chavePix: "226.933.558-93",
-            nomeRecebedor: "Everton",
+            chavePix: "18996141957",
+            nomeRecebedor: "Denis",
             cidadeRecebedor: "Adamantina",
             valorPix: 0,
             localNome: "Zambianqui Eventos, Alameda Gildomar Pax Pedroso, 42 - Vista Verde 2, Adamantina - SP, 17800-000",
@@ -1205,6 +1205,13 @@
             const raw = String(chave || "").trim();
             if (/^\d{3}\.\d{3}\.\d{3}-\d{2}$/.test(raw) || /^\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2}$/.test(raw)) {
                 return raw.replace(/\D/g, "");
+            }
+            const digits = raw.replace(/\D/g, "");
+            if (raw.startsWith("+") && digits.length >= 12) {
+                return "+" + digits;
+            }
+            if (/^[\d\s().-]+$/.test(raw) && (digits.length === 10 || digits.length === 11)) {
+                return "+55" + digits;
             }
             return raw;
         }
@@ -1237,7 +1244,7 @@
         function buildPixBrCode() {
             const chave = normalizePixKeyForEmv(CONFIG.chavePix);
             if (!isChavePixReal(chave)) return "";
-            const nome = sanitizeAscii(CONFIG.nomeRecebedor || "EVERTON", 25).toUpperCase() || "EVERTON";
+            const nome = sanitizeAscii(CONFIG.nomeRecebedor || "DENIS", 25).toUpperCase() || "DENIS";
             const cidade = sanitizeAscii(CONFIG.cidadeRecebedor || "ADAMANTINA", 15).toUpperCase() || "ADAMANTINA";
             const valor = Number(CONFIG.valorPix || 0);
 
@@ -1564,7 +1571,7 @@
             document.getElementById("maps-link").href = CONFIG.localMapsUrl;
             document.getElementById("waze-link").href = `https://waze.com/ul?q=${encodeURIComponent(CONFIG.localNome)}&navigate=yes`;
 
-            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · CPF ${CONFIG.chavePix}`;
+            document.getElementById("pix-receiver-display").textContent = `${CONFIG.nomeRecebedor} · Celular ${CONFIG.chavePix}`;
             document.getElementById("whatsapp-group-btn").href = CONFIG.whatsappGrupoUrl;
 
             const dtStart = CONFIG.dataAlvoISO.replace(/[-:]/g, "").slice(0, 15);
@@ -1598,7 +1605,7 @@
                 copyLbl.textContent = "Copiar Pix Copia e Cola";
             } else {
                 box.textContent = CONFIG.chavePix;
-                copyLbl.textContent = "Copiar chave CPF";
+                copyLbl.textContent = "Copiar chave celular";
             }
 
             if (real && br) {
